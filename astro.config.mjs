@@ -30,7 +30,7 @@ export default defineConfig({
         return !isLegalPath(path) && !isNoindexPath(path);
       },
       serialize: item => {
-        const url = item.url.replace(/(?<=[^/])\/$/, '');
+        const url = stripTrailingSlash(item.url);
         const slug = new URL(url).pathname.match(/^\/p\/(.+)$/)?.[1];
         const lastmod = slug ? dates[slug] : undefined;
         return { ...item, url, ...(lastmod && { lastmod }) };

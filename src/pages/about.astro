@@ -32,7 +32,7 @@ const links = [
   { label: 'Agile Product Manifesto', href: 'https://agileproductmanifesto.com', note: 'agileproductmanifesto.com' },
 ];
 ---
-<Layout title={`Über | ${site.name}`} description={description} ogImage={author} structuredData={{ '@context': 'https://schema.org', ...person(Astro.site!.href) }}>
+<Layout title={`Über | ${site.name}`} description={description} ogImage={author} structuredData={{ '@context': 'https://schema.org', ...person(site.url) }}>
   <section class="border-b border-ink/6 bg-tint">
     <div class="container-bb section-y">
       <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_380px] lg:gap-16">
@@ -41,7 +41,7 @@ const links = [
           <h1 class="headline text-display">Und das hier ist <Stroke>Beyond Backlog</Stroke>.</h1>
           <p class="max-w-[600px] text-lead text-ink/72">Mein Newsletter und Blog über Künstliche Intelligenz und Produktmanagement in der agilen Softwareentwicklung. Mich treibt die Frage um, wie KI die Produktivität und Innovationskraft von Produkt- und Software-Teams hebt.</p>
           <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Button href="/p/work-with-me" block>Work with me</Button>
+            <Button href={site.workWithMeUrl} block>Work with me</Button>
             <Button href="/newsletter" variant="outline" block>Newsletter abonnieren</Button>
           </div>
         </div>
@@ -162,7 +162,7 @@ const links = [
       <div>
         <Eyebrow>Kontakt</Eyebrow>
         <h2 class="headline text-h2 mt-3">Schreib mir.</h2>
-        <p class="mt-4 text-base leading-relaxed text-ink/70">Antworten auf Newsletter-Mails landen direkt bei mir. Für Zusammenarbeit: <a href="/p/work-with-me" class="font-semibold underline underline-offset-[3px]">Work with me</a>.</p>
+        <p class="mt-4 text-base leading-relaxed text-ink/70">Antworten auf Newsletter-Mails landen direkt bei mir. Für Zusammenarbeit: <a href={site.workWithMeUrl} class="font-semibold underline underline-offset-[3px]">Work with me</a>.</p>
       </div>
       <ul class="grid gap-4 sm:grid-cols-2">
         {links.map(l => (

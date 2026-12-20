@@ -6,6 +6,8 @@ import express from 'express';
 import { existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { handler as astro } from './dist/server/entry.mjs';
+import { site } from './src/data/site.ts';
+import { normalizePath } from './src/lib/redirects.ts';
 
 const app = express();
 app.disable('x-powered-by');
@@ -15,7 +17,7 @@ app.use(compression());
 // Canonical host: apex → www before any file is served. Paths that are not a built file (old
 // Substack URLs, /p/<slug>/comments, trailing slashes) go to the Astro middleware instead, which
 // redirects them to the final www URL in one step.
-const APEX = 'beyondbacklog.de';
+const APEX = new URL(site.url).host.replace(/^www\./, '');
 const isBuiltFile = path => {
   let file;
   try {
@@ -28,9 +30,7 @@ const isBuiltFile = path => {
 const isApex = req => String(req.headers['x-forwarded-host'] ?? req.headers.host ?? '').split(',')[0].trim().split(':')[0] === APEX;
 app.use((req, res, next) => {
   if (!isApex(req)) return next();
-  // Same normalization as normalizePath in src/lib/redirects.ts: no duplicate or trailing slashes.
-  const collapsed = req.path.replace(/\/{2,}/g, '/');
-  const path = collapsed.length > 1 ? collapsed.replace(/\/+$/, '') : collapsed;
+  const path = normalizePath(req.path);
   const query = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
   if (isBuiltFile(path)) return res.redirect(301, `https://www.${APEX}${path}${query}`);
   // Astro would answer a trailing slash with its own redirect on the apex host first.

@@ -26,7 +26,7 @@ const facts = [
   { label: 'Mitautor', value: 'Agile Product Manifesto', text: 'maßgeblich mitverfasst, 2022.' },
 ];
 ---
-<Layout title={`Work with me | ${site.name}`} description={description} ogImage={author} structuredData={{ '@context': 'https://schema.org', ...person(Astro.site!.href), jobTitle: 'Interim Product Manager' }}>
+<Layout title={`Work with me | ${site.name}`} description={description} ogImage={author} structuredData={{ '@context': 'https://schema.org', ...person(site.url), jobTitle: 'Interim Product Manager' }}>
   <section class="border-b border-ink/6 bg-tint">
     <div class="container-bb section-y">
       <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_380px] lg:gap-16">

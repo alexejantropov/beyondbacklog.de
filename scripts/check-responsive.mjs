@@ -50,7 +50,7 @@ if (flag('--all')) {
   routes = (await readFile('tests/routes.snapshot.txt', 'utf8')).split('\n').filter(Boolean);
 }
 if (!routes.length) {
-  console.error('No routes given. Pass routes (e.g. / /team) or --all.');
+  console.error('No routes given. Pass routes (e.g. / /about) or --all.');
   process.exit(2);
 }
 const wanted = (option('--devices') ?? 'phone,landscape,tablet,desktop').split(',');

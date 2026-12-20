@@ -10,6 +10,7 @@
 import { redirects } from '../src/data/redirects.ts';
 import { checkRedirects, resolvePath } from '../src/lib/redirects.ts';
 import { stripTrailingSlash } from '../src/lib/seo.ts';
+import { site } from '../src/data/site.ts';
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { LEGACY, readLegacy } from './lib/legacy-urls.mjs';
@@ -116,7 +117,10 @@ for (const [route, html] of pages) {
   if (!og) { seoErrors.push(`${route}: no og:image`); continue; }
   const path = new URL(og).pathname;
   if (!existsSync(join(DIST, decodeURI(path)))) seoErrors.push(`${route}: og:image ${path} missing`);
-  if (!/<link rel="canonical" href="https:\/\/www\.beyondbacklog\.de/.test(html)) seoErrors.push(`${route}: canonical missing or wrong host`);
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  let canonicalHref;
+  try { canonicalHref = canonical ? new URL(canonical).href : undefined; } catch { canonicalHref = undefined; }
+  if (!canonicalHref || canonicalHref !== new URL(route === '/' ? '/' : route, site.url).href) seoErrors.push(`${route}: canonical missing or wrong (${canonical ?? 'none'})`);
   if (!/<meta name="description" content="[^"]+"/.test(html)) seoErrors.push(`${route}: no meta description`);
 }
 if (seoErrors.length) { failed = true; console.error(`✗ ${seoErrors.length} SEO problem(s):`); seoErrors.slice(0, 15).forEach(e => console.error(`    ${e}`)); }

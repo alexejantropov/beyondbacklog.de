@@ -86,7 +86,7 @@ ${heading('Du bist dabei.')}
 <p style="margin:0 0 12px">Damit nichts im Spam landet: Nimm <strong>${esc(site.contactEmail)}</strong> ins Adressbuch.</p>
 ${button(site.url, 'Alle Beiträge lesen')}
 <p style="margin:0;font-size:14px;color:${MUTED}">Antworten auf diese Mail landen direkt bei mir.</p>`,
-    { preheader: 'Danke für deine Anmeldung.', footer: `<p style="margin:0">Du bekommst diese Mail, weil du dich auf beyondbacklog.de angemeldet hast. Abmelden: über den Link am Ende jeder Ausgabe oder mit einer kurzen Antwort auf diese Mail.</p>` },
+    { preheader: 'Danke für deine Anmeldung.', footer: `<p style="margin:0">Du bekommst diese Mail, weil du dich auf ${esc(new URL(site.url).host.replace(/^www\./, ''))} angemeldet hast. Abmelden: über den Link am Ende jeder Ausgabe oder mit einer kurzen Antwort auf diese Mail.</p>` },
   );
   const text = `Willkommen bei ${site.name}. Danke für deine Anmeldung. Alle Beiträge: ${site.url}`;
   return { subject, html, text };

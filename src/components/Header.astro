@@ -4,9 +4,9 @@
 import { Image } from 'astro:assets';
 import logo from '~/assets/site/logo.png';
 import { site } from '../data/site';
-import { stripTrailingSlash } from '../lib/seo';
+import { pagePath } from '../lib/seo';
 
-const path = stripTrailingSlash(Astro.url.pathname.replace(/\.html$/, ''));
+const path = pagePath(Astro.url.pathname);
 const nav = [
   { label: 'Beiträge', href: '/beitraege' },
   { label: 'KI-Radar', href: '/ki-radar' },

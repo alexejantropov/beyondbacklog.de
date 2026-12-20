@@ -11,4 +11,5 @@ export const SUBSCRIBE_MESSAGES = {
   sent: 'Fast geschafft: Bitte bestätige die Anmeldung über den Link in deiner E-Mail.',
   invalid: 'Bitte gib eine gültige E-Mail-Adresse ein.',
   failed: 'Das hat nicht geklappt. Bitte versuch es später noch einmal.',
+  tooMany: 'Zu viele Versuche. Bitte probier es in ein paar Minuten noch einmal.',
 } as const;

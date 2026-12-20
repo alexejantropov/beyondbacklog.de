@@ -29,7 +29,7 @@ const byCdn = new Map(manifest.map(m => [m.cdn_url, m]));
 const byName = new Map(manifest.map(m => [basename(m.s3_url ?? m.cdn_url), m]));
 const only = process.argv.slice(2);
 // Slugs with a hand-made Astro page in src/pages/p/ (not imported).
-const SKIP = ['work-with-me'];
+const SKIP = site.handMadePages;
 
 const SITE_HOST = new URL(site.url).host;
 const SELF_HOSTS = ['beyondbacklog.substack.com', SITE_HOST, SITE_HOST.replace(/^www\./, '')];

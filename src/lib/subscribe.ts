@@ -70,3 +70,8 @@ export function clientKey(forwardedFor: string | null, fallback: string | undefi
   const fromHeader = entries.length >= hops && hops > 0 ? entries[entries.length - hops] : undefined;
   return fromHeader || fallback || 'unknown';
 }
+
+/** Rate-limit key for an incoming request (TRUSTED_PROXY_HOPS, default 1 on Replit). */
+export function requestClientKey(request: Request, fallback: string | undefined): string {
+  return clientKey(request.headers.get('x-forwarded-for'), fallback, Number(process.env.TRUSTED_PROXY_HOPS ?? 1));
+}

@@ -20,8 +20,7 @@ export async function getStaticPaths() {
   const posts = await publishedPosts();
   const pages = await publishedPages();
   // Slugs with a hand-made page in src/pages/p/ (e.g. work-with-me.astro) are not rendered here.
-  const handMade = ['work-with-me'];
-  return [...posts, ...pages].filter(p => !handMade.includes(p.id)).map(post => ({ params: { slug: post.id }, props: { post, posts } }));
+  return [...posts, ...pages].filter(p => !site.handMadePages.some(slug => slug === p.id)).map(post => ({ params: { slug: post.id }, props: { post, posts } }));
 }
 const { post, posts } = Astro.props as { post: Post; posts: Post[] };
 const { Content } = await render(post);
@@ -29,8 +28,8 @@ const { title, subtitle, eyebrow, date, lang, cover, coverAlt, page, kiRadar } =
 // Where the post is listed: the KI-Radar series or all posts (back link and breadcrumb).
 const list = kiRadar ? { name: 'KI-Radar', path: '/ki-radar' } : { name: 'Alle Beiträge', path: '/beitraege' };
 const description = subtitle || `${title} – ${site.name}`;
-const url = new URL(postPath(post), Astro.site).href;
-const previewUrl = cover && (await getImage({ src: cover, ...OG_IMAGE })).src;
+const url = new URL(postPath(post), site.url).href;
+const previewUrl = cover ? (await getImage({ src: cover, ...OG_IMAGE })).src : undefined;
 const related = page ? [] : relatedPosts(post, posts);
 // Eyebrow above the title: the post's kicker (as on its teaser card).
 const kind = eyebrow || 'Seite';
@@ -41,7 +40,7 @@ const postImages = import.meta.glob<{ default: ImageMetadata }>('/src/assets/pos
 const bodyImages = (post.rendered?.metadata?.imagePaths ?? []).map(path => postImages[path.replace(/^~\//, '/src/')]?.default.src);
 const showCover = cover && !bodyImages.includes(cover.src);
 ---
-<Layout title={`${title} | ${site.name}`} description={description} lang={lang} ogImage={cover} ogType="article" publishedTime={page ? undefined : date} ogImageAlt={coverAlt || title} structuredData={page ? undefined : [blogPosting(Astro.site!.href, { title, description, date, image: previewUrl, url, lang }), breadcrumbs(Astro.site!.href, [{ name: site.name, path: '/' }, list, { name: title, path: postPath(post) }])]}>
+<Layout title={`${title} | ${site.name}`} description={description} lang={lang} ogImage={cover} ogType="article" publishedTime={page ? undefined : date} ogImageAlt={coverAlt || title} structuredData={page ? undefined : [blogPosting(site.url, { title, description, date, image: previewUrl, url, lang }), breadcrumbs(site.url, [{ name: site.name, path: '/' }, list, { name: title, path: postPath(post) }])]}>
   <article class="pt-8 pb-16 md:pt-12 md:pb-24">
     <div class="container-bb">
       <div class="mx-auto max-w-[42rem]">

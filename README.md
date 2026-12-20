@@ -1,6 +1,6 @@
 # beyondbacklog.de
 
-Newsletter and blog of Alexej Antropov. Static [Astro 7](https://docs.astro.build) + Tailwind 4 site, served by the Node adapter on Replit; newsletter via Resend.
+Newsletter and blog of Alexej Antropov. Static [Astro 7](https://docs.astro.build) + Tailwind 4 site, served on Replit by `server.mjs` (Express for the built pages, the Node adapter for redirects, the 404 and the newsletter API); newsletter via Resend.
 
 ```sh
 npm install

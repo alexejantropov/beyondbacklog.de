@@ -13,6 +13,12 @@ export function toMetaDescription(text: string, max = META_DESCRIPTION_MAX): str
 /** "/x/" → "/x"; "/" stays. */
 export const stripTrailingSlash = (path: string): string => path.replace(/(?<=.)\/$/, '');
 
+/** Request path of a built page: drop `.html` from `build.format: 'file'` and a trailing slash. The homepage file is `index.html`. */
+export const pagePath = (pathname: string): string => {
+  const path = stripTrailingSlash(pathname.replace(/\.html$/, ''));
+  return path === '/index' ? '/' : path;
+};
+
 /** Imprint and privacy policy: noindex and not in the sitemap. */
 export const LEGAL_PATHS = ['/impressum', '/datenschutz'];
 export const isLegalPath = (path: string): boolean => LEGAL_PATHS.includes(stripTrailingSlash(path));

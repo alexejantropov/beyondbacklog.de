@@ -8,7 +8,7 @@ import { getImage } from 'astro:assets';
 import ogDefault from '~/assets/site/og-default.png';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { stripTrailingSlash, toMetaDescription } from '../lib/seo';
+import { pagePath, toMetaDescription } from '../lib/seo';
 import { toJsonLd } from '../lib/structuredData';
 import { OG_IMAGE } from '../lib/og';
 import { site } from '../data/site';
@@ -42,7 +42,7 @@ const {
 
 const metaDescription = toMetaDescription(description);
 const og = await getImage({ src: ogImage, ...OG_IMAGE });
-const canonicalUrl = new URL(stripTrailingSlash(Astro.url.pathname.replace(/\.html$/, '')), Astro.site).href;
+const canonicalUrl = new URL(pagePath(Astro.url.pathname), Astro.site).href;
 ---
 <!DOCTYPE html>
 <html lang={lang}>

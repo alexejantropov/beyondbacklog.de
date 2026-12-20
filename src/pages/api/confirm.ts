@@ -6,7 +6,7 @@ export const prerender = false;
 import type { APIRoute } from 'astro';
 import { welcomeMail } from '../../email/templates';
 import { readEnv, sendMail, subscribeContact } from '../../lib/resend';
-import { clientKey, createRateLimiter, verifyToken } from '../../lib/subscribe';
+import { createRateLimiter, requestClientKey, verifyToken } from '../../lib/subscribe';
 
 const allowClient = createRateLimiter(10, 10 * 60 * 1000);
 
@@ -16,7 +16,7 @@ export const GET: APIRoute = ({ url, redirect }) => {
 };
 
 export const POST: APIRoute = async ({ request, clientAddress, redirect }) => {
-  const ip = clientKey(request.headers.get('x-forwarded-for'), clientAddress, Number(process.env.TRUSTED_PROXY_HOPS ?? 1));
+  const ip = requestClientKey(request, clientAddress);
   if (!allowClient(ip)) return redirect('/newsletter-fehler#technik', 303);
   let token: string;
   try {

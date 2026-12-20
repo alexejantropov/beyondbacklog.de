@@ -28,8 +28,8 @@ export function readEnv(env: Record<string, string | undefined> = process.env): 
 
 export const client = (env: MailEnv) => new Resend(env.apiKey);
 
-export async function sendMail(env: MailEnv, to: string, mail: { subject: string; html: string; text: string }, replyTo?: string) {
-  const { error } = await client(env).emails.send({ from: env.from, to, subject: mail.subject, html: mail.html, text: mail.text, replyTo });
+export async function sendMail(env: MailEnv, to: string, mail: { subject: string; html: string; text: string }) {
+  const { error } = await client(env).emails.send({ from: env.from, to, subject: mail.subject, html: mail.html, text: mail.text });
   if (error) throw new Error(`Resend: ${error.message}`);
 }
 

@@ -45,7 +45,7 @@ const variant = {
     quote: 'hidden sm:block bottom-4 -left-2 px-2.5 py-1.5 text-[1rem]',
   },
 }[layout];
-const width = variant.widths.at(-1)!;
+const width = variant.widths[variant.widths.length - 1];
 ---
 
 <div class:list={['relative', variant.wrap, className]}>

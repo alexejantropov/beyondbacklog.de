@@ -17,6 +17,8 @@ export const site = {
   linkedinUrl: 'https://www.linkedin.com/in/alexejantropov/',
   personalSiteUrl: 'https://alexejantropov.de',
   workWithMeUrl: '/p/work-with-me',
+  /** Slugs with a hand-made page in src/pages/p/; skipped by the importer and by p/[slug]. */
+  handMadePages: ['work-with-me'],
   firstYear: 2019,
   /** Newsletter promise: /newsletter, the tinted box (second part with the pen stroke) and the inline sign-up. */
   newsletterClaim: { start: 'Neue Beiträge', highlight: 'direkt ins Postfach' },

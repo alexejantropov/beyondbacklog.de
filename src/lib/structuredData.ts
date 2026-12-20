@@ -27,7 +27,7 @@ export function website(siteUrl: string): JsonLd {
 
 export function blogPosting(
   siteUrl: string,
-  { title, description, date, image, url, lang }: { title: string; description: string; date: Date; image?: string | null; url: string; lang: 'de' | 'en' },
+  { title, description, date, image, url, lang }: { title: string; description: string; date: Date; image?: string; url: string; lang: 'de' | 'en' },
 ): JsonLd {
   return {
     '@context': 'https://schema.org',

@@ -5,7 +5,7 @@ import type { APIRoute } from 'astro';
 import { confirmationMail } from '../../email/templates';
 import { readEnv, sendMail } from '../../lib/resend';
 import { SUBSCRIBE_MESSAGES as MSG } from '../../lib/email';
-import { clientKey, createRateLimiter, createToken, isValidEmail, normalizeEmail } from '../../lib/subscribe';
+import { createRateLimiter, createToken, isValidEmail, normalizeEmail, requestClientKey } from '../../lib/subscribe';
 
 // Per client (5 per 10 min) and overall (60 per 10 min) as a backstop against address spoofing.
 const allowClient = createRateLimiter(5, 10 * 60 * 1000);
@@ -40,8 +40,8 @@ export const POST: APIRoute = async ({ request, clientAddress, redirect }) => {
   email = normalizeEmail(email);
   if (!isValidEmail(email)) return respond(false, MSG.invalid, 400, 'ungueltig');
 
-  const ip = clientKey(request.headers.get('x-forwarded-for'), clientAddress, Number(process.env.TRUSTED_PROXY_HOPS ?? 1));
-  if (!allowClient(ip) || !allowGlobal('all')) return respond(false, 'Zu viele Versuche. Bitte probier es in ein paar Minuten noch einmal.', 429, 'zu-viele');
+  const ip = requestClientKey(request, clientAddress);
+  if (!allowClient(ip) || !allowGlobal('all')) return respond(false, MSG.tooMany, 429, 'zu-viele');
 
   try {
     const env = readEnv();

@@ -4,6 +4,7 @@ import Eyebrow from '../components/ui/Eyebrow.astro';
 import Stroke from '../components/ui/Stroke.astro';
 import NewsletterForm from '../components/ui/NewsletterForm.astro';
 import { site } from '../data/site';
+import { SUBSCRIBE_MESSAGES as MSG } from '../lib/email';
 
 const newsletterAlert =
   'hidden rounded-control border border-accent/40 bg-tint px-5 py-3 text-sm font-semibold target:block';
@@ -14,9 +15,9 @@ const newsletterAlert =
       <Eyebrow>Newsletter</Eyebrow>
       <h1 class="headline text-h1">{site.newsletterClaim.start} <Stroke>{site.newsletterClaim.highlight}</Stroke>.</h1>
       <p class="text-lead text-ink/72">{site.tagline} Erfahrungen und Learnings aus 20 Jahren im Game.</p>
-      <div id="ungueltig" class={newsletterAlert} role="alert">Bitte gib eine gültige E-Mail-Adresse ein.</div>
-      <div id="zu-viele" class={newsletterAlert} role="alert">Zu viele Versuche. Bitte probier es in ein paar Minuten noch einmal.</div>
-      <div id="fehler" class={newsletterAlert} role="alert">Das hat nicht geklappt. Bitte versuch es später noch einmal.</div>
+      <div id="ungueltig" class={newsletterAlert} role="alert">{MSG.invalid}</div>
+      <div id="zu-viele" class={newsletterAlert} role="alert">{MSG.tooMany}</div>
+      <div id="fehler" class={newsletterAlert} role="alert">{MSG.failed}</div>
       <NewsletterForm id="email-page" />
     </div>
   </section>
